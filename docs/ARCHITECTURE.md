@@ -16,3 +16,9 @@ List APIs use bounded pagination. Every site, visit, contractor, badge and audit
 
 ## Physical security boundary
 Badge records are metadata references only. The app does not verify identity, print or cryptographically issue credentials, unlock doors, enforce anti-passback, or connect to physical access-control hardware. Site staff remain responsible for all identity checks and entry decisions.
+
+## Site access assurance — Milestone 3
+- Site occupancy is derived from tenant-scoped Visitor, Site and BadgeRecord data; it reports recorded check-ins, upcoming approved visits, overdue checked-in visits and unreturned badge references.
+- Site access logs return a bounded recent set of visit and badge metadata after validating the site in the active organization.
+- Pending/approved visits can be cancelled by an authorized host or operator; approved visits may be marked no-show only after their visit window ends.
+- Check-out requires issued badge references to be returned first.
