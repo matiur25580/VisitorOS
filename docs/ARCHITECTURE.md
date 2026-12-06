@@ -1,12 +1,18 @@
-# VisitorOS architecture — Milestone 1
+# VisitorOS architecture — Milestone 2
 
-## Monorepo
-- `apps/web`: React 19 + TypeScript + Vite foundation shell for reception and facility operations.
-- `apps/api`: Express 5 + TypeScript API, environment validation and Mongoose connection bootstrap.
-- MongoDB is the persistence boundary; no visitor-domain collections are introduced in this milestone.
+## Tenant identity
+Registration creates an organization, user and owner membership. Passwords use scrypt with random salts. Access tokens are HMAC-SHA256 signed with a 15-minute expiry. Refresh token values are stored only as SHA-256 hashes, have a 30-day TTL and rotate through a conditional one-time revocation update. A selected organization header is only a selector: each tenant API request rechecks active membership before setting the server-side tenant context.
 
-## Runtime
-Browser -> Helmet and exact-origin CORS -> bounded JSON parser -> versioned API routes -> future domain services -> MongoDB. API startup validates environment variables and establishes MongoDB connectivity before binding the HTTP listener.
+## Domain modules
+- Sites: organization-scoped facilities with unique site codes.
+- Visitors: pre-registration, visit purpose, host, site, visit window and approval lifecycle.
+- Approvals: host/authorized staff decision with reviewer note and actor reference.
+- Reception: approved visit check-in and checked-in visit check-out transitions.
+- Contractors: company, contact, work scope, sponsor and site references.
+- Badge records: badge reference metadata linked to an active visit; no credential is minted.
+- Audit events: organization-scoped application event records.
 
-## Planned domains
-Future milestones may add organizations and memberships, site/location records, visitor pre-registration, host approvals, contractor visits, check-in/check-out, badge metadata, visit logs and audit history. Physical access integrations must remain behind explicit authorization and site policy boundaries.
+List APIs use bounded pagination. Every site, visit, contractor, badge and audit lookup is tenant-filtered. Host and contractor sponsor references are validated against active organization membership.
+
+## Physical security boundary
+Badge records are metadata references only. The app does not verify identity, print or cryptographically issue credentials, unlock doors, enforce anti-passback, or connect to physical access-control hardware. Site staff remain responsible for all identity checks and entry decisions.
