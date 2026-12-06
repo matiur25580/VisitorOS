@@ -14,3 +14,9 @@
 Prototype browser tokens are stored in localStorage; production should use Secure HttpOnly SameSite cookies and CSRF protection. No MFA, SSO, rate limiting, password recovery, invitation workflow, session/device management or independent security assessment is included. Organization registration uses compensating cleanup rather than a MongoDB transaction. Audit events are append-oriented by application convention, not tamper-proof. No encrypted identity-document vault, biometric verification, visitor screening, physical badge printing, door access control, emergency muster integration or retention/legal policy is implemented.
 
 Use synthetic visitor records only. Never store government ID numbers, identity scans, biometrics, private phone numbers, personal addresses or sensitive facility-security details in this prototype.
+
+## Milestone 3 site-access controls
+- Occupancy analytics and access logs are tenant-scoped and limited to owner/admin/reception/security roles.
+- Visit cancellation and no-show actions use explicit status/time guards and emit audit events.
+- Check-out is blocked while an issued badge reference remains outstanding; badge return is limited to an active checked-in visit.
+- Occupancy values are derived from application records only and must not be treated as a complete physical headcount or emergency muster record.
