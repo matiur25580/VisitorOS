@@ -28,3 +28,11 @@ Prototype tokens are stored in localStorage; production should use Secure HttpOn
 - Check-out is blocked until all issued badge references are returned.
 - Responsive site occupancy and access-exception workspace.
 - No physical access control, identity verification, emergency muster or life-safety integration is claimed.
+
+## Milestone 4 — Privacy lifecycle & audit reporting
+- Tenant-scoped site activity reporting with bounded date ranges and no visitor names in report rows.
+- Owner/admin redaction candidates for terminal visits at least 30 days past scheduled end.
+- Controlled personal-field redaction with retained operational references and audit attribution.
+- Role-gated audit CSV export with bounded rows and spreadsheet formula-injection mitigation.
+- Privacy/reporting workspace for site activity, redaction and audit export.
+- The 30-day retention period is a prototype default, not legal guidance; production policy must be configured by the organization.

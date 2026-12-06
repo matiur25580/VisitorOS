@@ -20,3 +20,10 @@ Use synthetic visitor records only. Never store government ID numbers, identity 
 - Visit cancellation and no-show actions use explicit status/time guards and emit audit events.
 - Check-out is blocked while an issued badge reference remains outstanding; badge return is limited to an active checked-in visit.
 - Occupancy values are derived from application records only and must not be treated as a complete physical headcount or emergency muster record.
+
+## Milestone 4 privacy and reporting controls
+- Site activity reports are tenant-scoped, date-bounded and omit visitor names and contact details.
+- Only owner/admin can view redaction candidates or redact terminal visits after the prototype 30-day retention threshold.
+- Redaction stores generic placeholders and clears contact fields; audit metadata records the policy and field names, not the submitted reason text.
+- Audit CSV export is limited to owner/admin/security, tenant-scoped and bounded; CSV formula-leading values are prefixed.
+- The 30-day threshold is not legal advice. Redaction does not erase backups, external systems or downstream exports; production requires an approved retention schedule and privacy review.
