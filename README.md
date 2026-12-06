@@ -1,27 +1,22 @@
 # VisitorOS
 
-**Enterprise visitor and contractor access operations platform** for offices and facilities, coordinating pre-registration, host approvals, reception workflows, contractor visits and auditable site-access records.
+Enterprise visitor and contractor access operations workspace for offices and facilities, coordinating pre-registration, host approvals, reception check-in/out, contractor visits and auditable site-access records.
 
 ## Milestone 1 — Enterprise foundation
-- React 19 + TypeScript + Vite frontend shell.
-- Node.js 22 + Express 5 + TypeScript API and Mongoose/MongoDB connection bootstrap.
-- Zod environment validation and Pino structured logging with identity/contact-field redaction.
-- Helmet, explicit CORS, bounded JSON parser and stable error responses.
-- Liveness, readiness and platform metadata endpoints.
-- Vitest + Supertest API tests.
-- Dockerfile, MongoDB Compose stack and GitHub Actions CI.
-- Architecture, security, local setup and scope-boundary documentation.
+React 19 + TypeScript + Vite, Express 5 + TypeScript API, MongoDB/Mongoose bootstrap, Zod configuration, Pino redaction, Helmet/CORS/body limits, health endpoints, tests, Docker/Compose, CI and architecture/security docs.
+
+## Milestone 2 — Tenant visitor operations
+- Organization registration/login, scrypt password hashing, 15-minute HMAC access tokens and hashed refresh sessions with one-time rotation/revocation.
+- Server-verified active organization membership; client organization header is not an authorization grant.
+- RBAC roles: owner, admin, reception, host, security and viewer.
+- Tenant-scoped site directory, visitor pre-registration and host approval/rejection workflow.
+- Reception check-in/out with validated lifecycle transitions and visit-window checks.
+- Contractor directory with organization member sponsorship validation.
+- Badge reference metadata linked to checked-in visits; no live credentials are generated.
+- Organization-scoped audit records, bounded pagination, request validation and responsive operator workspace.
 
 ## Local development
-1. Copy `.env.example` to `.env`.
-2. Run `npm install` using Node.js 22+ and npm 10+.
-3. Start MongoDB locally.
-4. Run `npm run dev` for the API and `npm run dev:web` for the frontend.
-5. API liveness: `GET http://localhost:4000/health/live`; frontend: `http://localhost:5173`.
+Copy `.env.example` to `.env`, set a unique `ACCESS_TOKEN_SECRET` of at least 32 characters, run `npm install`, start MongoDB, then run `npm run dev` and `npm run dev:web`. API: http://localhost:4000; web: http://localhost:5173.
 
-Alternatively run `docker compose up --build` for MongoDB and API.
-
-## Scope boundaries
-This is a foundation preview, not an identity verification or physical access-control system. Authentication, tenant isolation, visitor records, host approvals, contractor workflows, check-in/check-out, badge issuance and audit history are not implemented. No identity verification, access credential or door-control integration is claimed. Use synthetic data only; do not enter real visitor PII, identity documents, biometric data or sensitive facility details.
-
-See [Architecture](docs/ARCHITECTURE.md) and [Security](docs/SECURITY.md).
+## Security and scope boundaries
+Prototype tokens are stored in localStorage; production should use Secure HttpOnly SameSite cookies and CSRF protection. No MFA, SSO, rate limiting, password recovery or invitations. Organization provisioning uses compensating cleanup, not a MongoDB transaction. Audit events are append-oriented by application convention, not tamper-proof. Badge references are metadata only: no identity verification, physical badge printing, door unlocking or access-control integration exists. Use synthetic data only; do not enter real visitor identity documents, biometrics, personal contact details or sensitive facility information.
