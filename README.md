@@ -20,3 +20,11 @@ Copy `.env.example` to `.env`, set a unique `ACCESS_TOKEN_SECRET` of at least 32
 
 ## Security and scope boundaries
 Prototype tokens are stored in localStorage; production should use Secure HttpOnly SameSite cookies and CSRF protection. No MFA, SSO, rate limiting, password recovery or invitations. Organization provisioning uses compensating cleanup, not a MongoDB transaction. Audit events are append-oriented by application convention, not tamper-proof. Badge references are metadata only: no identity verification, physical badge printing, door unlocking or access-control integration exists. Use synthetic data only; do not enter real visitor identity documents, biometrics, personal contact details or sensitive facility information.
+
+## Milestone 3 — Site occupancy & access assurance
+- Site-level counts for checked-in visitors, next-24-hour arrivals, overdue visits and outstanding badge references.
+- Tenant-scoped recent site access logs.
+- Visit cancellation with reason and no-show recording after the scheduled visit window.
+- Check-out is blocked until all issued badge references are returned.
+- Responsive site occupancy and access-exception workspace.
+- No physical access control, identity verification, emergency muster or life-safety integration is claimed.
