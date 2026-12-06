@@ -22,3 +22,9 @@ Badge records are metadata references only. The app does not verify identity, pr
 - Site access logs return a bounded recent set of visit and badge metadata after validating the site in the active organization.
 - Pending/approved visits can be cancelled by an authorized host or operator; approved visits may be marked no-show only after their visit window ends.
 - Check-out requires issued badge references to be returned first.
+
+## Privacy lifecycle and reporting — Milestone 4
+- Site activity reporting groups tenant-scoped visit records by site and status within a bounded 90-day window and excludes visitor names/contact details.
+- Redaction candidates include only terminal visits whose scheduled end is at least 30 days old and whose personal fields have not already been redacted.
+- Redaction replaces visitor name/purpose and clears organization/contact fields while preserving operational linkage and recording an audit event.
+- Audit CSV export is tenant-scoped, role-gated and bounded to 5,000 rows / 366 days.
