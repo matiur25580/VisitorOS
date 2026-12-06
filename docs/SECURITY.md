@@ -1,14 +1,16 @@
-# Security baseline and privacy boundary
+# Security and privacy boundary
 
 ## Implemented
-- Helmet security headers; Express identification header disabled.
-- Exact-origin CORS configuration and 32 KB JSON request limit.
-- Zod environment validation before server startup.
-- Pino redaction for authorization, passwords, tokens and visitor identity/contact-like fields.
-- Stable error envelopes without internal exception details.
-- Bounded MongoDB server selection timeout and graceful SIGTERM/SIGINT shutdown.
+- Scrypt password hashing with random per-password salts.
+- 15-minute HMAC-SHA256 access tokens; opaque refresh token values stored as SHA-256 hashes with single-use rotation and revocation.
+- Active organization membership rechecked server-side for every tenant API request.
+- RBAC roles: owner, admin, reception, host, security and viewer.
+- Organization-scoped MongoDB filters and unique site-code/badge-reference constraints.
+- Host and contractor sponsor must be active members of the selected organization.
+- Zod request validation, bounded JSON body, Helmet, exact-origin CORS and stable errors.
+- Pino redaction includes authorization, password/token and visitor identity/contact-like fields.
 
-## Not implemented
-Authentication, tenant isolation, role-based authorization, rate limiting, identity verification, badge credential generation, physical access-control integration, encrypted document storage, audit immutability, backup/retention policy and independent security assessment are not part of Milestone 1.
+## Known limitations
+Prototype browser tokens are stored in localStorage; production should use Secure HttpOnly SameSite cookies and CSRF protection. No MFA, SSO, rate limiting, password recovery, invitation workflow, session/device management or independent security assessment is included. Organization registration uses compensating cleanup rather than a MongoDB transaction. Audit events are append-oriented by application convention, not tamper-proof. No encrypted identity-document vault, biometric verification, visitor screening, physical badge printing, door access control, emergency muster integration or retention/legal policy is implemented.
 
-Do not store real visitor identity documents, government identifiers, phone numbers, personal addresses, biometric data or sensitive facility details in this preview. Use synthetic data only. This foundation does not verify identities or authorize physical entry.
+Use synthetic visitor records only. Never store government ID numbers, identity scans, biometrics, private phone numbers, personal addresses or sensitive facility-security details in this prototype.
