@@ -1,7 +1,7 @@
 import{Router}from"express";import{z}from"zod";import{BadgeRecord,AuditEvent,Site,Visitor}from"../models/index.js";import{authenticate,allow}from"../middleware/auth.js";
 export const siteOperationsRouter=Router();siteOperationsRouter.use(authenticate);const scope=(req:any)=>({organizationId:req.organizationId});
 async function audit(req:any,action:string,type:string,id:string,metadata={}){await AuditEvent.create({organizationId:req.organizationId,actorId:req.userId,action,resourceType:type,resourceId:id,metadata});}
-export function noShowTransitionFilter(visitId:string,organizationId:unknown,now:Date){return {_id:visitId,organizationId,status:"approved",visitEnd:{$lte:now}};}
+export function noShowTransitionFilter(visitId:string,organizationId:any,now:Date){return {_id:visitId,organizationId,status:"approved",visitEnd:{$lte:now}};}
 siteOperationsRouter.get("/analytics/site-occupancy",allow("owner","admin","reception","security"),async(req,res,next)=>{try{
  const now=new Date(),nextDay=new Date(now.getTime()+24*60*60*1000);
  const[sites,visits,badges]=await Promise.all([
