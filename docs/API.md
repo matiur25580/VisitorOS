@@ -48,7 +48,7 @@ Visit status begins at pending_approval; approval/rejection, check-in and check-
 | GET | `/analytics/site-occupancy` | owner, admin, reception, security | Per-active-site counts: checked-in visitors, approved arrivals in next 24 hours, overdue checked-in visits and outstanding badge references |
 | GET | `/sites/:id/access-log` | owner, admin, reception, security | Up to 100 recent tenant visits and badge-reference metadata |
 | POST | `/visits/:id/cancel` | owner, admin, reception, host | Requires reason; pending/approved visits only; host restricted to own visit |
-| POST | `/visits/:id/no-show` | owner, admin, reception, security | Requires note; approved visit only after scheduled end |
+| POST | `/visits/:id/no-show` | owner, admin, reception, security | Requires note; performs a single conditional update and changes only an approved visit whose scheduled end has elapsed; competing status changes cannot be overwritten by a stale read |
 
 Occupancy is derived from application records and may not represent everyone physically present. It is not an emergency muster or life-safety count.
 
