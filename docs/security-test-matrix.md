@@ -19,7 +19,7 @@ This matrix distinguishes automated HTTP evidence from assurance work still requ
 - Access-token expiry/tampering, secret rotation, disabled user and membership removal/downgrade tests.
 - Refresh rotation/reuse, replay, expiry, logout revocation and concurrent refresh race tests.
 - Registration provisioning rollback and audit-write failure behavior.
-- Visit approval/check-in/check-out/cancellation/no-show transition and concurrency invariants.
+- Visit approval/check-in/check-out/cancellation/no-show transition and concurrency invariants; no-show uses a single conditional database update to avoid stale-read overwrites.
 - Badge return/check-out race tests and prevention of duplicate/unauthorized badge operations.
 - Privacy review of redaction, legal holds, backups, logs and downstream copies before personal data is accepted.
 

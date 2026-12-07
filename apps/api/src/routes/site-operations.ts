@@ -1,6 +1,7 @@
 import{Router}from"express";import{z}from"zod";import{BadgeRecord,AuditEvent,Site,Visitor}from"../models/index.js";import{authenticate,allow}from"../middleware/auth.js";
 export const siteOperationsRouter=Router();siteOperationsRouter.use(authenticate);const scope=(req:any)=>({organizationId:req.organizationId});
 async function audit(req:any,action:string,type:string,id:string,metadata={}){await AuditEvent.create({organizationId:req.organizationId,actorId:req.userId,action,resourceType:type,resourceId:id,metadata});}
+export function noShowTransitionFilter(visitId:string,organizationId:any,now:Date){return {_id:visitId,organizationId,status:"approved",visitEnd:{$lte:now}};}
 siteOperationsRouter.get("/analytics/site-occupancy",allow("owner","admin","reception","security"),async(req,res,next)=>{try{
  const now=new Date(),nextDay=new Date(now.getTime()+24*60*60*1000);
  const[sites,visits,badges]=await Promise.all([
@@ -30,9 +31,8 @@ siteOperationsRouter.post("/visits/:id/cancel",allow("owner","admin","reception"
  }catch(e){next(e);}});
 siteOperationsRouter.post("/visits/:id/no-show",allow("owner","admin","reception","security"),async(req,res,next)=>{try{
  const body=z.object({note:z.string().trim().min(3).max(500)}).parse(req.body);
- const visit=await Visitor.findOne({_id:String(req.params.id),...scope(req),status:"approved",visitEnd:{$lte:new Date()}});
+ const visit=await Visitor.findOneAndUpdate(noShowTransitionFilter(String(req.params.id),req.organizationId,new Date()),{$set:{status:"no_show",approvalNote:body.note}},{new:true,runValidators:true});
  if(!visit)return res.status(409).json({error:{code:"NO_SHOW_NOT_ELIGIBLE",message:"Only approved visits whose scheduled window has ended may be marked as no-show"}});
- visit.status="no_show";visit.approvalNote=body.note;await visit.save();
  await audit(req,"visitor.marked_no_show","visitor",String(visit._id),{note:body.note});
  res.json({visit});
  }catch(e){next(e);}});
