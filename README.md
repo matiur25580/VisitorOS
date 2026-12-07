@@ -18,6 +18,9 @@ React 19 + TypeScript + Vite, Express 5 + TypeScript API, MongoDB/Mongoose boots
 ## Local development
 Copy `.env.example` to `.env`, set a unique `ACCESS_TOKEN_SECRET` of at least 32 characters, run `npm install`, start MongoDB, then run `npm run dev` and `npm run dev:web`. API: http://localhost:4000; web: http://localhost:5173.
 
+## API and security assurance
+See [API reference](docs/API.md), [security test matrix](docs/security-test-matrix.md), [security controls](docs/SECURITY.md), [site access assurance](docs/SITE-ACCESS-ASSURANCE.md) and [privacy/reporting](docs/PRIVACY-RETENTION-REPORTING.md).
+
 ## Security and scope boundaries
 Prototype tokens are stored in localStorage; production should use Secure HttpOnly SameSite cookies and CSRF protection. No MFA, SSO, rate limiting, password recovery or invitations. Organization provisioning uses compensating cleanup, not a MongoDB transaction. Audit events are append-oriented by application convention, not tamper-proof. Badge references are metadata only: no identity verification, physical badge printing, door unlocking or access-control integration exists. Use synthetic data only; do not enter real visitor identity documents, biometrics, personal contact details or sensitive facility information.
 

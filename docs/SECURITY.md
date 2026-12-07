@@ -27,3 +27,8 @@ Use synthetic visitor records only. Never store government ID numbers, identity 
 - Redaction stores generic placeholders and clears contact fields; audit metadata records the policy and field names, not the submitted reason text.
 - Audit CSV export is limited to owner/admin/security, tenant-scoped and bounded; CSV formula-leading values are prefixed.
 - The 30-day threshold is not legal advice. Redaction does not erase backups, external systems or downstream exports; production requires an approved retention schedule and privacy review.
+
+
+## API security assurance
+
+See [security test matrix](security-test-matrix.md) for automated HTTP evidence and prioritized P0/P1/P2 assurance gaps.
