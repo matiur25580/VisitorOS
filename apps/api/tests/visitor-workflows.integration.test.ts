@@ -49,7 +49,7 @@ integration("VisitorOS transactional access workflows",()=>{
   const badges=await BadgeRecord.find({organizationId,visitId:visit._id});
   const checkoutAudits=await AuditEvent.countDocuments({organizationId,resourceType:"visitor",resourceId:String(visit._id),action:"visitor.checked_out"});
   const badgeIssueAudits=await AuditEvent.countDocuments({organizationId,resourceType:"badge_record",action:"badge_reference.issued"});
-  expect([issueResponse.status,checkoutResponse.status].every(status=>status===200||status===201||status===409||status===404)).toBe(true);
+  expect([[200,404],[201,409]]).toContainEqual([issueResponse.status,checkoutResponse.status].sort((a,b)=>a-b));
   if(stored?.status==="checked_out"){
    expect(badges).toHaveLength(0);
    expect(checkoutAudits).toBe(1);
