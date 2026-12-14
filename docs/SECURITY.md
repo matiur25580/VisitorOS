@@ -32,3 +32,10 @@ Use synthetic visitor records only. Never store government ID numbers, identity 
 ## API security assurance
 
 See [security test matrix](security-test-matrix.md) for automated HTTP evidence and prioritized P0/P1/P2 assurance gaps.
+
+## Transactional visitor access workflows
+- Visitor approval, check-in, check-out, badge issue/return, cancellation and no-show transitions use an optimistic parent visitor workflow revision inside a MongoDB transaction.
+- Each successful lifecycle mutation and its audit event commit together; failed or competing transitions do not leave orphan audit records.
+- Badge issue and check-out serialize against the same parent visit revision. A badge cannot be issued after check-out, and check-out cannot commit while an active badge reference exists.
+- Existing visitor documents without a workflow revision are supported as revision zero.
+- These lifecycle guarantees require MongoDB replica-set or sharded-cluster transaction support.

@@ -48,3 +48,10 @@ This matrix distinguishes automated HTTP evidence from assurance work still requ
 ## Validation
 
 CI runs `npm install`, `npm run typecheck`, `npm test`, `npm audit --omit=dev --audit-level=high` and `npm run build`. Evidence applies only to the exact PR head SHA. No deployment, identity verification or legal compliance certification is implied.
+
+## Transactional workflow concurrency coverage
+| Scenario | Automated evidence | Boundary |
+|---|---|---|
+| Two simultaneous check-in requests | MongoDB replica-set integration test expects one transition and one audit event | Requires replica-set transaction support |
+| Badge issue racing with check-out | Integration test verifies a checked-out visit cannot retain a newly issued active badge | Tests VisitorOS records only; no physical badge or door-control system |
+| Badge return and audit persistence | Integration test verifies the badge update and matching audit record | Does not validate a physical badge return |

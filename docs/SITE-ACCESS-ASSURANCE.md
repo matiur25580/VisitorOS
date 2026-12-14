@@ -18,3 +18,6 @@ All actions emit organization-scoped audit events. The no-show status is a recor
 
 ## Limitations
 This module is not a physical access-control system, emergency muster tool, life-safety system, identity verification product or people-location tracker. Counts may be incomplete if site staff do not record arrivals and departures. It does not integrate with door controllers, badge printers, emergency services or building management systems. Use synthetic data only.
+
+## Transactional concurrency
+Approval, check-in, check-out, badge issue/return, cancellation and no-show operations serialize through a per-visit workflow revision. Their audit records are written in the same MongoDB transaction. Badge issue and check-out cannot race into a state where a checked-out visit retains an active badge reference. MongoDB must run as a replica set or sharded cluster for these guarantees.
