@@ -94,3 +94,6 @@ The 12 dashboard concepts below are arranged in a **single vertical column**. Al
 10. **Visitor policy acknowledgement** — A concept view showing the workflow context, operational signals and review priorities for visitor policy acknowledgement.
 11. **Visit history and analytics** — A concept view showing the workflow context, operational signals and review priorities for visit history and analytics.
 12. **Security audit explorer** — A concept view showing the workflow context, operational signals and review priorities for security audit explorer.
+
+## Transactional access workflow requirement
+Visitor approval, check-in/check-out, badge issue/return, cancellation and no-show updates are committed with their audit events in MongoDB transactions. Configure MongoDB as a replica set or sharded cluster. Docker Compose and CI initialize a single-node replica set for local/integration workflows. This does not provide physical identity verification, badge printing or door-access control.
